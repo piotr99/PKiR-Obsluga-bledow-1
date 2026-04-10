@@ -1,0 +1,26 @@
+services:
+  lab1:
+    build:
+      context: .
+      dockerfile: Lab1/Dockerfile
+    ports:
+      - "5000:8081"
+    environment:
+      ASPNETCORE_URLS: http://+:8081
+    depends_on:
+      - mssql
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "MocneHaslo123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
